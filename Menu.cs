@@ -43,12 +43,11 @@ static class Menu
                 return new(MenuCommand.Parent);
             case ConsoleKey.Escape:
                 return new(MenuCommand.Exit);
-            case ConsoleKey.C:
+            case ConsoleKey.Enter:
                 return new(MenuCommand.Copy);
             case ConsoleKey.A:
                 return new(MenuCommand.SelectAll);
-            case ConsoleKey.Enter when count > 0:
-            case ConsoleKey.Spacebar when count > 0:
+            case ConsoleKey.C when count > 0:
                 var entry = entries[index];
                 if (entry.IsDirectory) return new(MenuCommand.Open, entry);
                 selection.Toggle(entry.FullPath);
