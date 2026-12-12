@@ -24,12 +24,12 @@ Options:
 # Dev
 dotnet run
 
-# Update dependencies
-dotnet list package --outdated
-dotnet add package <package-name>
-dotnet build
-
 # Upgrade dotnet
 brew upgrade --cask dotnet-sdk
 vim licat.csproj # change the value of <TargetFramework>net11.0</TargetFramework>
+
+# Update dependencies
+dotnet list package --outdated
+dotnet package update
+dotnet build
 ```
