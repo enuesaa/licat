@@ -1,12 +1,12 @@
 namespace Licat;
 
-enum MenuCommand { Open, Parent, SelectAll, Copy, Exit }
+enum MenuCommand { Open, Parent, SelectAll, Copy }
 
 readonly record struct MenuResult(MenuCommand Command, Entry? Entry = null);
 
 static class Menu
 {
-    const string Help = "c copy | ← back | a all";
+    const string Help = "c copy | a all | ← back";
 
     public static MenuResult Show(IReadOnlyList<Entry> entries, Selection selection)
     {
@@ -42,8 +42,6 @@ static class Menu
             case ConsoleKey.LeftArrow:
                 return new(MenuCommand.Parent);
             case ConsoleKey.Escape:
-                return new(MenuCommand.Exit);
-            case ConsoleKey.Enter:
                 return new(MenuCommand.Copy);
             case ConsoleKey.A:
                 return new(MenuCommand.SelectAll);

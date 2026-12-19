@@ -33,8 +33,6 @@ sealed class App(string root, FileTree tree, Selection selection, ResumeStore st
                 case MenuCommand.Copy:
                     Copy();
                     return 0;
-                case MenuCommand.Exit:
-                    return 0;
             }
         }
     }
