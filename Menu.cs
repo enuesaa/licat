@@ -6,7 +6,7 @@ readonly record struct MenuResult(MenuCommand Command, Entry? Entry = null);
 
 static class Menu
 {
-    const string Help = "c copy | a all | ← back";
+    const string Help = "c copy | a all | enter open | ← back";
 
     public static MenuResult Show(IReadOnlyList<Entry> entries, Selection selection)
     {
@@ -43,6 +43,10 @@ static class Menu
                 return new(MenuCommand.Parent);
             case ConsoleKey.Escape:
                 return new(MenuCommand.Copy);
+            case ConsoleKey.Enter when count > 0:
+                var current = entries[index];
+                if (current.IsDirectory) return new(MenuCommand.Open, current);
+                return null;
             case ConsoleKey.A:
                 return new(MenuCommand.SelectAll);
             case ConsoleKey.C when count > 0:
